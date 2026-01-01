@@ -42,6 +42,16 @@ foundryup
 
 Create a `.env` file in the root directory to store your private key and RPC URL.
 
+### 2. Install Dependencies
+
+This project uses specific versions of OpenZeppelin for some levels (e.g., Re-entrancy uses Solidity 0.6). Install them using:
+
+```bash
+forge install openzeppelin/openzeppelin-contracts@v3.4.2 --no-commit
+```
+
+### 3. Setup Environment
+
 **Important**: Do not commit your `.env` file to version control.
 
 Content format for `.env` (Plain Text):
@@ -57,7 +67,7 @@ Load the environment variables:
 source .env
 ```
 
-### 2. Run Exploit
+### 4. Run Exploit
 
 Replace the path with the specific level you want to solve. Below is an example for the **King** level.
 
@@ -77,13 +87,12 @@ forge script script/King/DeployAcctackKing.s.sol --rpc-url $SEPOLIA_RPC_URL --br
 
 ## Progress
 
-|  ID   | Level Name | Key Concepts                           |                Solution Script                |     Analysis Note     |
-| :---: | :--------- | :------------------------------------- | :-------------------------------------------: | :-------------------: |
-|  09   | **King**   | Denial of Service (DoS) / Push vs Pull | [Script](script/King/DeployAcctackKing.s.sol) | [Note](notes/King.md) |
-|  ...  | ...        | ...                                    |                      ...                      |          ...          |
+|  ID   | Level Name      | Key Concepts                           |                      Solution Script                      |        Analysis Note         |
+| :---: | :-------------- | :------------------------------------- | :-------------------------------------------------------: | :--------------------------: |
+|  09   | **King**        | Denial of Service (DoS) / Push vs Pull |       [Script](script/King/DeployAttackKing.s.sol)        |    [Note](notes/King.md)     |
+|  10   | **Re-entrancy** | Re-entrancy Attack                     | [Script](script/Re-entrancy/DeployAttackReentrance.s.sol) | [Note](notes/Re-entrancy.md) |
+|  ...  | ...             | ...                                    |                            ...                            |             ...              |
 
 ## Disclaimer
 
-This repository is for **educational purposes only**. The code provided here is intended to demonstrate vulnerabilities in smart contracts for learning and CTF challenges. Do not use these exploits on mainnet contracts or any system you do not own or have explicit permission to test.
-```
 
